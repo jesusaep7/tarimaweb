@@ -228,6 +228,9 @@
   const isWindows = /windows/i.test(navigator.userAgent);
   const dlA = document.getElementById('dlAndroid');
   const dlW = document.getElementById('dlWindows');
+  const dlOld = document.getElementById('dlAndroidOld');
+  dlOld.href = DESCARGAS + dlOld.dataset.file;
+  dlOld.setAttribute('download', '');
   dlA.href = DESCARGAS + dlA.dataset.file;
   dlW.href = DESCARGAS + dlW.dataset.file;
   dlA.setAttribute('download', '');
