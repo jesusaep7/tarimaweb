@@ -171,11 +171,13 @@ p { margin: 0 0 1em; color: var(--dim); }
 .dl.recommended { border-color: var(--amber); box-shadow: 0 0 0 4px rgba(255,176,32,.08); }
 .dl-icon { width: 56px; height: 56px; border-radius: 16px; background: var(--surface2); display: grid; place-items: center; margin-bottom: 18px; }
 .dl-icon svg { width: 30px; height: 30px; fill: none; stroke: var(--text); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.dl .btn { margin-top: auto; }
+.dl > .btn { margin-top: auto; }
 .dl p { flex: 0 0 auto; margin-bottom: 22px; }
 .how { margin-top: 16px; }
-.old-link { margin-top: 12px; text-align: center; color: var(--dim); font-weight: 600; font-size: .94rem; text-decoration: underline; text-underline-offset: 3px; }
-.old-link:hover { color: var(--amber); }
+.tiers { margin-top: auto; display: grid; gap: 10px; }
+.tiers .btn { height: auto; min-height: 60px; padding: 10px 20px; justify-content: flex-start; text-align: left; }
+.tiers .btn span { display: flex; flex-direction: column; line-height: 1.25; }
+.tiers .btn small { font-weight: 600; font-size: .8rem; opacity: .75; margin-top: 2px; }
 .how-note { margin: 10px 0 0; font-size: .9rem; }
 .how summary { cursor: pointer; color: var(--dim); font-weight: 600; font-size: .94rem; }
 .how ol { margin: 10px 0 0; padding-left: 20px; color: var(--dim); font-size: .94rem; }
