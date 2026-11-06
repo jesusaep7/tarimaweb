@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarima · Multitracks en vivo para Android y Windows</title>
+<meta name="description" content="Tarima: reproduce tus multitracks en vivo. Mezclador por pista, tono y tempo, pad de ambiente, setlists y tus equipos sincronizados. Funciona sin internet en la tarima.">
+<meta name="theme-color" content="#0E0F13">
+<meta property="og:title" content="Tarima · Multitracks en vivo">
+<meta property="og:description" content="Tus multitracks listos para la tarima, en Android y Windows. Prueba 7 días gratis.">
+<meta property="og:image" content="/img/tarima-simbolo.png">
+<link rel="icon" href="/img/favicon.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap top-in">
+    <a href="#inicio" class="brand" aria-label="Tarima, inicio">
+      <img src="/img/tarima-simbolo.png" alt="" width="34" height="34">
+      <img src="/img/tarima-palabra.png" alt="Tarima" class="word" height="22">
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#funciones">Funciones</a>
+      <a href="#como">Cómo funciona</a>
+      <a href="#prueba">Prueba gratis</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+    <a href="#descargar" class="btn btn-sm btn-amber top-cta">Descargar</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-text reveal">
+        <span class="pill"><i class="dot"></i> Android y Windows</span>
+        <h1>Tus multitracks,<br><span class="amber">listos para la tarima.</span></h1>
+        <p class="lead">Carga las pistas de cada canción, mézclalas a tu gusto, cambia el tono y el tempo, y toca el servicio completo con tu setlist. En ensayo y en vivo, aunque se caiga el internet.</p>
+        <div class="hero-btns">
+          <a href="#descargar" class="btn btn-amber">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16" /></svg>
+            Descargar gratis
+          </a>
+          <a href="#funciones" class="btn btn-ghost">Ver funciones</a>
+        </div>
+        <p class="note">Prueba completa de 7 días. Sin tarjeta.</p>
+      </div>
+
+      <!-- Mezclador de muestra (animado) -->
+      <div class="device reveal" aria-hidden="true">
+        <div class="device-bar">
+          <span class="led"></span><span class="led"></span><span class="led"></span>
+          <span class="device-title">En el escenario · Domingo 8 de noviembre</span>
+        </div>
+        <div class="mixer" id="mixer"></div>
+        <div class="wave" id="wave">
+          <div class="sections">
+            <span style="--c:#3DC7F5;--w:9%">I</span>
+            <span style="--c:#FFD84A;--w:16%">V1</span>
+            <span style="--c:#B18CFF;--w:9%">PC</span>
+            <span style="--c:#FF8A3D;--w:15%">C1</span>
+            <span style="--c:#FFD84A;--w:14%">V2</span>
+            <span style="--c:#FF8A3D;--w:15%">C2</span>
+            <span style="--c:#FF6FB5;--w:12%">P</span>
+            <span style="--c:#2DD4BF;--w:10%">F</span>
+          </div>
+          <canvas id="waveCanvas"></canvas>
+          <i class="head" id="head"></i>
+        </div>
+        <div class="transport">
+          <b class="play">▶</b><b>■</b><b>⟲</b>
+          <span class="chip">TONO · F</span><span class="chip">154 BPM</span><span class="chip pad">PAD · F</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= NÚMEROS ================= -->
+  <section class="stats">
+    <div class="wrap stats-in">
+      <div class="stat reveal"><b data-count="3">0</b><span>equipos sincronizados<br>Windows, celular y tablet</span></div>
+      <div class="stat reveal"><b data-count="12">0</b><span>tonos con un toque<br>el click y la guía no cambian</span></div>
+      <div class="stat reveal"><b data-count="100" data-suffix="%">0</b><span>sin internet en vivo<br>todo queda en tu equipo</span></div>
+      <div class="stat reveal"><b data-count="7">0</b><span>días gratis<br>con todas las funciones</span></div>
+    </div>
+  </section>
+
+  <!-- ================= FUNCIONES ================= -->
+  <section class="block" id="funciones">
+    <div class="wrap">
+      <div class="head-block reveal">
+        <span class="kicker">Funciones</span>
+        <h2>Todo lo que necesita tu equipo de alabanza</h2>
+        <p>Pensada para tocar en vivo: botones grandes, todo a la vista y nada que se mueva por accidente.</p>
+      </div>
+      <div class="tabs reveal" role="tablist">
+        <button class="tab active" data-tab="vivo" role="tab">En vivo</button>
+        <button class="tab" data-tab="ensayo" role="tab">Ensayo</button>
+        <button class="tab" data-tab="equipos" role="tab">Tus equipos</button>
+      </div>
+      <div class="grid" id="features"></div>
+    </div>
+  </section>
+
+  <!-- ================= CÓMO FUNCIONA ================= -->
+  <section class="block alt" id="como">
+    <div class="wrap">
+      <div class="head-block reveal">
+        <span class="kicker">Cómo funciona</span>
+        <h2>Del ensayo al domingo, sin sorpresas</h2>
+      </div>
+      <ol class="steps">
+        <li class="step reveal"><b>1</b><h3>Carga tus multitracks</h3><p>Elige la carpeta de la canción (o un .zip / .rar) y Tarima carga todas las pistas de una vez. Detecta el tono y el BPM.</p></li>
+        <li class="step reveal"><b>2</b><h3>Súbelos a tu nube</h3><p>Se guardan en tu propio OneDrive. En los otros equipos los bajas una vez y quedan listos para usar sin internet.</p></li>
+        <li class="step reveal"><b>3</b><h3>Arma el setlist y la mezcla</h3><p>En el ensayo ordenas las canciones, ajustas la mezcla (por ejemplo, sin guitarras) y tocas <em>Guardar</em>.</p></li>
+        <li class="step reveal"><b>4</b><h3>El domingo, todo listo</h3><p>Abres el setlist en la tablet o el computador y está tal como lo dejaste en el ensayo. Play y a tocar.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= PRUEBA ================= -->
+  <section class="block" id="prueba">
+    <div class="wrap trial reveal">
+      <div>
+        <span class="kicker">Prueba gratis</span>
+        <h2>7 días con todo, sin tarjeta</h2>
+        <p>Crea tu cuenta con tu correo, confirma el código que te llega y empieza. La misma cuenta sirve en Android y en Windows.</p>
+        <ul class="checks">
+          <li>Todas las funciones desde el primer día</li>
+          <li>Tu cuenta protegida con contraseña segura</li>
+          <li>En Android, entra con tu huella o el PIN del celular</li>
+        </ul>
+      </div>
+      <a href="#descargar" class="btn btn-amber btn-lg">Empezar la prueba</a>
+    </div>
+  </section>
+
+  <!-- ================= DESCARGAR ================= -->
+  <section class="block alt" id="descargar">
+    <div class="wrap">
+      <div class="head-block reveal">
+        <span class="kicker">Descargar</span>
+        <h2>Instala Tarima</h2>
+        <p id="versionLine">Versión de prueba.</p>
+      </div>
+      <div class="dl-grid">
+        <article class="dl reveal">
+          <div class="dl-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l1.5 2.5M17 4l-1.5 2.5M5 11a7 7 0 0114 0v1H5v-1zM6 13h12v5a2 2 0 01-2 2H8a2 2 0 01-2-2v-5z"/><circle cx="9.5" cy="9" r=".6"/><circle cx="14.5" cy="9" r=".6"/></svg>
+          </div>
+          <h3>Android</h3>
+          <p>Celulares y tablets con Android 8 o más nuevo (ej. Samsung Galaxy S24, Tab S10).</p>
+          <a class="btn btn-amber" id="dlAndroid" href="#" data-file="Tarima-Android.apk">Descargar para Android</a>
+          <details class="how">
+            <summary>¿Cómo se instala?</summary>
+            <ol>
+              <li>Toca <b>Descargar</b> y abre el archivo <b>Tarima-Android.apk</b>.</li>
+              <li>Si el celular pregunta, permite <b>Instalar apps desconocidas</b> para el navegador.</li>
+              <li>Toca <b>Instalar</b> y abre Tarima.</li>
+            </ol>
+          </details>
+        </article>
+        <article class="dl reveal">
+          <div class="dl-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l8-1.2v8H3V5zm0 8.2h8v8L3 20v-6.8zM12 3.6l9-1.3v9.5h-9V3.6zm0 9.4h9v9.5l-9-1.3V13z"/></svg>
+          </div>
+          <h3>Windows</h3>
+          <p>Computadores con Windows 10 u 11. Instalador con términos y condiciones.</p>
+          <a class="btn btn-amber" id="dlWindows" href="#" data-file="Tarima-Windows.exe">Descargar para Windows</a>
+          <details class="how">
+            <summary>¿Cómo se instala?</summary>
+            <ol>
+              <li>Abre <b>Tarima-Windows.exe</b>.</li>
+              <li>Si sale "Windows protegió su PC", toca <b>Más información</b> y luego <b>Ejecutar de todas formas</b>.</li>
+              <li>Acepta los términos y sigue el instalador.</li>
+            </ol>
+          </details>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PREGUNTAS ================= -->
+  <section class="block" id="preguntas">
+    <div class="wrap narrow">
+      <div class="head-block reveal">
+        <span class="kicker">Preguntas</span>
+        <h2>Preguntas frecuentes</h2>
+      </div>
+      <div class="faq reveal">
+        <details><summary>¿Necesito internet en el servicio?</summary><p>No. Las canciones quedan en tu equipo. Tarima confirma tu cuenta cuando hay internet y funciona hasta 3 días sin conexión, así que si se cae la red de la iglesia, sigue sonando.</p></details>
+        <details><summary>¿Cómo saco el audio a la consola?</summary><p>Con un cable divisor de la salida de audífonos a dos canales (L y R). Cada pista puede ir a la izquierda, a la derecha o en estéreo: por ejemplo, el click y la guía al in-ear y la banda a la consola.</p></details>
+        <details><summary>¿Qué formatos de pistas acepta?</summary><p>WAV, MP3, M4A y FLAC, una pista por archivo. Puedes cargar la carpeta completa de la canción o un archivo .zip o .rar.</p></details>
+        <details><summary>¿Se sincroniza la mezcla entre equipos?</summary><p>Sí. El escenario, los setlists y la mezcla de cada canción (volumen, mute, paneo, tono, tempo, uniones y partes) quedan iguales en todos tus equipos con tu cuenta. Los audios se bajan de tu OneDrive.</p></details>
+        <details><summary>¿Puedo seguir viendo los acordes en otra app?</summary><p>Sí. En Android Tarima sigue sonando en segundo plano, con los controles en la notificación, mientras ves los charts en otra app.</p></details>
+        <details><summary>¿Tarima trae canciones?</summary><p>No. Tarima reproduce los multitracks que tú tienes. Usa solo contenido que hayas comprado o tengas permiso de usar.</p></details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="brand">
+      <img src="/img/tarima-simbolo.png" alt="" width="28" height="28">
+      <img src="/img/tarima-palabra.png" alt="Tarima" class="word" height="18">
+    </div>
+    <nav>
+      <a href="/terminos.html">Términos y condiciones</a>
+      <a href="mailto:jesusaep7@gmail.com">Contacto</a>
+    </nav>
+    <small>© <span id="year">2026</span> Tarima</small>
+  </div>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>
