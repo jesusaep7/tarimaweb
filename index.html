@@ -253,7 +253,7 @@
     var meta = document.querySelector('meta[name="theme-color"]');
     function apply(dark) {
       if (dark) root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
-      if (meta) meta.setAttribute('content', dark ? '#0E0F13' : '#FFFFFF');
+      if (meta) meta.setAttribute('content', dark ? '#050608' : '#FFFFFF');
       if (btn) btn.setAttribute('aria-label', dark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
     }
     apply(root.getAttribute('data-theme') === 'dark');

@@ -15,15 +15,19 @@
   --topbg: rgba(255,255,255,.78);
   --topbg2: rgba(255,255,255,.95);
   --lvl: rgba(11,12,16,.22);
-  --shadow: 0 30px 70px -40px rgba(20,24,40,.35);
+  --shadow: 0 2px 4px rgba(16,24,40,.06), 0 18px 40px -12px rgba(16,24,40,.22), 0 40px 80px -40px rgba(16,24,40,.30);
+  /* paneles flotando */
+  --float: 0 1px 2px rgba(16,24,40,.07), 0 8px 18px -6px rgba(16,24,40,.14), 0 22px 44px -18px rgba(16,24,40,.22);
+  --float-hi: 0 2px 4px rgba(16,24,40,.08), 0 16px 30px -8px rgba(16,24,40,.20), 0 34px 60px -22px rgba(16,24,40,.30);
+  --float-sm: 0 1px 2px rgba(16,24,40,.08), 0 4px 12px -4px rgba(16,24,40,.16);
   --radius: 18px;
   --wrap: 1160px;
   color-scheme: light;
 }
 /* Modo oscuro */
 [data-theme="dark"] {
-  --bg: #0E0F13;
-  --bg2: #121318;
+  --bg: #050608;
+  --bg2: #0A0B0E;
   --surface: #181A20;
   --surface2: #242731;
   --rail: #0A0B0E;
@@ -34,10 +38,13 @@
   --blue: #3DC7F5;
   --violet: #B18CFF;
   --red: #FF5A5F;
-  --topbg: rgba(14,15,19,.72);
-  --topbg2: rgba(14,15,19,.92);
+  --topbg: rgba(5,6,8,.72);
+  --topbg2: rgba(5,6,8,.92);
   --lvl: rgba(255,255,255,.25);
-  --shadow: 0 40px 80px -40px rgba(0,0,0,.8);
+  --shadow: 0 0 0 1px rgba(255,255,255,.04), 0 0 22px rgba(255,255,255,.06), 0 30px 70px -24px rgba(0,0,0,.95);
+  --float: 0 0 0 1px rgba(255,255,255,.05), 0 0 18px rgba(255,255,255,.09), 0 0 4px rgba(255,255,255,.05), 0 18px 36px -12px rgba(0,0,0,1);
+  --float-hi: 0 0 0 1px rgba(255,255,255,.08), 0 0 26px rgba(255,255,255,.13), 0 0 6px rgba(255,255,255,.07), 0 24px 46px -14px rgba(0,0,0,1);
+  --float-sm: 0 0 0 1px rgba(255,255,255,.05), 0 0 10px rgba(255,255,255,.08), 0 6px 14px -6px rgba(0,0,0,1);
   color-scheme: dark;
 }
 /* El logo: la palabra viene en blanco (en claro se pinta oscura) y el símbolo
@@ -285,12 +292,20 @@ p { margin: 0 0 1em; color: var(--dim); }
 /* ---------- detalles del modo claro ---------- */
 :root:not([data-theme="dark"]) .nav a:hover,
 :root:not([data-theme="dark"]) .nav a.on { background: var(--bg2); }
-:root:not([data-theme="dark"]) .card,
-:root:not([data-theme="dark"]) .stat,
-:root:not([data-theme="dark"]) .step,
-:root:not([data-theme="dark"]) .dl,
-:root:not([data-theme="dark"]) .faq details { box-shadow: 0 8px 24px -16px rgba(20,24,40,.28); }
 :root:not([data-theme="dark"]) .btn-ghost { background: #fff; }
 @media (max-width: 760px) {
   .theme-btn { margin-left: auto; }
 }
+
+/* ---------- paneles flotando (claro y oscuro) ---------- */
+.card, .stat, .step, .dl, .faq details, .trial { box-shadow: var(--float); }
+.card, .stat, .step, .dl { transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease, background-color .25s ease; }
+.card:hover, .stat:hover, .step:hover, .dl:hover { box-shadow: var(--float-hi); transform: translateY(-4px); }
+.dl.recommended { box-shadow: 0 0 0 4px rgba(255,176,32,.10), var(--float); }
+.pill, .tabs, .theme-btn, .menu-btn, .btn-ghost, .transport b, .transport .chip { box-shadow: var(--float-sm); }
+.tab.active { box-shadow: var(--float-sm); }
+.top.scrolled { box-shadow: var(--float-sm); }
+.mixer, .wave { box-shadow: inset 0 1px 3px rgba(0,0,0,.08); }
+/* En claro el fondo de las secciones alternas es gris claro: los paneles blancos resaltan */
+:root:not([data-theme="dark"]) .block.alt { background: #F2F4F8; border-color: #E6E9EF; }
+:root:not([data-theme="dark"]) .stats { background: linear-gradient(#fff, #F7F8FB); }
