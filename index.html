@@ -6,15 +6,7 @@
 <title>Tarima · Multitracks en vivo para Android y Windows</title>
 <meta name="description" content="Tarima: reproduce tus multitracks en vivo. Mezclador por pista, tono y tempo, pad de ambiente, setlists y tus equipos sincronizados. Funciona sin internet en la tarima.">
 <meta name="theme-color" content="#FFFFFF">
-<script>
-  // Modo claro u oscuro: lo que eligió el usuario (claro por defecto). Va aquí
-  // arriba para que la página no parpadee al cargar.
-  (function () {
-    var t = 'light';
-    try { t = localStorage.getItem('tarima-tema') || 'light'; } catch (e) {}
-    if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
-  })();
-</script>
+<script src="/tema.js"></script>
 <meta property="og:title" content="Tarima · Multitracks en vivo">
 <meta property="og:description" content="Tus multitracks listos para la tarima, en Android y Windows. Prueba 7 días gratis.">
 <meta property="og:image" content="/img/tarima-simbolo.png">
@@ -246,23 +238,6 @@
 </footer>
 
 <script src="/app.js"></script>
-<script>
-  // Botón de modo claro / oscuro (se recuerda en este navegador).
-  (function () {
-    var root = document.documentElement, btn = document.getElementById('themeBtn');
-    var meta = document.querySelector('meta[name="theme-color"]');
-    function apply(dark) {
-      if (dark) root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
-      if (meta) meta.setAttribute('content', dark ? '#050608' : '#FFFFFF');
-      if (btn) btn.setAttribute('aria-label', dark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
-    }
-    apply(root.getAttribute('data-theme') === 'dark');
-    if (btn) btn.addEventListener('click', function () {
-      var dark = root.getAttribute('data-theme') !== 'dark';
-      apply(dark);
-      try { localStorage.setItem('tarima-tema', dark ? 'dark' : 'light'); } catch (e) {}
-    });
-  })();
-</script>
+<script src="/tema-boton.js"></script>
 </body>
 </html>

@@ -5,15 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Términos y condiciones · Tarima</title>
 <meta name="theme-color" content="#FFFFFF">
-<script>
-  // Modo claro u oscuro: lo que eligió el usuario (claro por defecto). Va aquí
-  // arriba para que la página no parpadee al cargar.
-  (function () {
-    var t = 'light';
-    try { t = localStorage.getItem('tarima-tema') || 'light'; } catch (e) {}
-    if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
-  })();
-</script>
+<script src="/tema.js"></script>
 <link rel="icon" href="/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -158,23 +150,6 @@ AL HACER CLIC EN &quot;ACEPTO EL ACUERDO&quot; O AL ACEPTARLOS AL CREAR SU CUENT
     <small>© 2026 Tarima</small>
   </div>
 </footer>
-<script>
-  // Botón de modo claro / oscuro (se recuerda en este navegador).
-  (function () {
-    var root = document.documentElement, btn = document.getElementById('themeBtn');
-    var meta = document.querySelector('meta[name="theme-color"]');
-    function apply(dark) {
-      if (dark) root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
-      if (meta) meta.setAttribute('content', dark ? '#050608' : '#FFFFFF');
-      if (btn) btn.setAttribute('aria-label', dark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
-    }
-    apply(root.getAttribute('data-theme') === 'dark');
-    if (btn) btn.addEventListener('click', function () {
-      var dark = root.getAttribute('data-theme') !== 'dark';
-      apply(dark);
-      try { localStorage.setItem('tarima-tema', dark ? 'dark' : 'light'); } catch (e) {}
-    });
-  })();
-</script>
+<script src="/tema-boton.js"></script>
 </body>
 </html>
