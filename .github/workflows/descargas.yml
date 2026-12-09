@@ -1,0 +1,87 @@
+name: Actualizar descargas
+
+# Pone la última versión de Tarima en el release "descargas" de este repo
+# (público), que es de donde la página ofrece los archivos. Los toma del
+# release "prueba" del repo privado jesusaep7/tarima.
+# Necesita el secreto TARIMA_TOKEN: token de GitHub con permiso de solo
+# lectura de "Contents" en jesusaep7/tarima.
+on:
+  schedule:
+    - cron: '17 * * * *'   # cada hora revisa si hay versión nueva
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/descargas.yml']
+
+concurrency:
+  group: descargas
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Revisar versión
+        env:
+          GH_TOKEN: ${{ secrets.TARIMA_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::Falta el secreto TARIMA_TOKEN en este repo"
+            exit 1
+          fi
+          V=$(gh api repos/jesusaep7/tarima/contents/pubspec.yaml -H "Accept: application/vnd.github.raw" \
+              | grep '^version:' | awk '{print $2}' | cut -d+ -f1)
+          echo "Versión en tarima: $V"
+          echo "V=$V" >> "$GITHUB_ENV"
+          # Solo si ya están compilados los tres archivos de esa versión
+          LISTA=$(gh api repos/jesusaep7/tarima/releases/tags/prueba -q '.assets[].name')
+          for f in "Tarima-$V-arm64.apk" "Tarima-$V-armv7.apk" "Tarima-$V-Instalador-Windows.exe"; do
+            if ! grep -qx "$f" <<< "$LISTA"; then
+              echo "Todavía no está $f; se intenta en la próxima revisión."
+              echo "LISTO=no" >> "$GITHUB_ENV"; exit 0
+            fi
+          done
+          echo "LISTO=si" >> "$GITHUB_ENV"
+
+      - name: Comparar con lo publicado
+        if: env.LISTO == 'si'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ACTUAL=$(gh release view descargas -R "${{ github.repository }}" --json name -q .name 2>/dev/null || true)
+          echo "Publicado: ${ACTUAL:-nada}"
+          if [ "$ACTUAL" = "Tarima $V" ] && [ "${{ github.event_name }}" = "schedule" ]; then
+            echo "Ya está la $V."
+            echo "LISTO=no" >> "$GITHUB_ENV"
+          fi
+
+      - name: Bajar archivos de tarima
+        if: env.LISTO == 'si'
+        env:
+          GH_TOKEN: ${{ secrets.TARIMA_TOKEN }}
+        run: |
+          mkdir d
+          gh release download prueba -R jesusaep7/tarima -D d \
+            -p "Tarima-$V-arm64.apk" -p "Tarima-$V-armv7.apk" -p "Tarima-$V-Instalador-Windows.exe"
+          cp "d/Tarima-$V-arm64.apk" Tarima-Android.apk
+          cp "d/Tarima-$V-armv7.apk" Tarima-Android-antiguos.apk
+          cp "d/Tarima-$V-Instalador-Windows.exe" Tarima-Windows.exe
+          ls -la Tarima-*
+
+      - name: Publicar en el release "descargas"
+        if: env.LISTO == 'si'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          R="${{ github.repository }}"
+          if ! gh release view descargas -R "$R" > /dev/null 2>&1; then
+            gh release create descargas -R "$R" --target main --latest \
+              --title "Tarima $V" --notes "Descargas de Tarima para la página web."
+          fi
+          gh release upload descargas -R "$R" --clobber \
+            Tarima-Android.apk Tarima-Android-antiguos.apk Tarima-Windows.exe
+          gh release edit descargas -R "$R" --title "Tarima $V" \
+            --notes "Descargas de Tarima para la página web. Versión $V ($(date -u +%Y-%m-%d))."
+          echo "Listo: Tarima $V"

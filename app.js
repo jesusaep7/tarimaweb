@@ -3,7 +3,10 @@
   // Dónde están los archivos para descargar (Supabase Storage, carpeta pública
   // "descargas"). GitHub los sube solos en cada compilación.
   const DESCARGAS = 'https://zmkxthfvyrgmsgxgejyu.supabase.co/storage/v1/object/public/descargas/';
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Desde la 0.25 los archivos pasan de 50 MB (límite de Supabase gratis):
+  // ahora se ofrecen desde el release "descargas" de GitHub.
+  const RELEASE = 'https://api.github.com/repos/jesusaep7/tarimaweb/releases/tags/descargas';
+  const reduce =window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ---------- barra de arriba y menú del celular ----------
   const top = document.getElementById('top');
@@ -237,15 +240,30 @@
   dlW.setAttribute('download', '');
   (isAndroid ? dlA : (isWindows ? dlW : null))?.closest('.dl')?.classList.add('recommended');
 
-  // Versión publicada (la escribe GitHub al subir los archivos)
-  fetch(DESCARGAS + 'version.json', { cache: 'no-store' })
+  // Última versión: release "descargas" de este repo en GitHub (lo actualiza
+  // solo el flujo .github/workflows/descargas.yml). Si no responde, quedan
+  // los enlaces de Supabase.
+  const ponerVersion = (version, fechaISO) => {
+    const fecha = fechaISO ? new Date(fechaISO).toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+    document.getElementById('versionLine').textContent = `Versión ${version}${fecha ? ' · ' + fecha : ''}.`;
+  };
+  const versionSupabase = () => fetch(DESCARGAS + 'version.json', { cache: 'no-store' })
     .then((r) => (r.ok ? r.json() : null))
-    .then((v) => {
-      if (!v || !v.version) return;
-      const fecha = v.fecha ? new Date(v.fecha).toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
-      document.getElementById('versionLine').textContent = `Versión ${v.version}${fecha ? ' · ' + fecha : ''}.`;
-    })
+    .then((v) => { if (v && v.version) ponerVersion(v.version, v.fecha); })
     .catch(() => {});
+  fetch(RELEASE, { cache: 'no-store', headers: { Accept: 'application/vnd.github+json' } })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((rel) => {
+      const assets = (rel && rel.assets) || [];
+      const enlaces = [dlA, dlOld, dlW];
+      const todos = enlaces.every((a) => assets.some((x) => x.name === a.dataset.file));
+      if (!todos) return versionSupabase();
+      enlaces.forEach((a) => { a.href = assets.find((x) => x.name === a.dataset.file).browser_download_url; });
+      const version = (rel.name || '').replace(/^Tarima\s*/i, '').trim();
+      const fecha = assets.map((x) => x.updated_at).sort().pop();
+      if (version) ponerVersion(version, fecha);
+    })
+    .catch(versionSupabase);
 
   document.getElementById('year').textContent = new Date().getFullYear();
 })();
