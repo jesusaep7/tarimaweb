@@ -1,5 +1,6 @@
 import Header from "@/components/Header";
 import Console from "@/components/Console";
+import Showcase from "@/components/Showcase";
 import Stats from "@/components/Stats";
 import Features from "@/components/Features";
 import Downloads from "@/components/Downloads";
@@ -58,8 +59,15 @@ export default async function Home() {
 
         <div className="spectrum" />
 
-        {/* STATS */}
+        {/* RECORRIDO DEL PRODUCTO (mockups) */}
         <section className="section">
+          <div className="wrap">
+            <Showcase />
+          </div>
+        </section>
+
+        {/* STATS */}
+        <section className="section section-sep">
           <Stats />
         </section>
 
