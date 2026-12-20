@@ -54,7 +54,7 @@
 
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
@@ -69,7 +69,9 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  overflow-x: hidden;
+  /* clip (no hidden): recorta los halos que se salen a los lados sin dejar
+     que el celular ensanche la página; el header sticky sigue funcionando */
+  overflow-x: clip;
 }
 
 /* fondo: brillo tenue naranja arriba, como luz de escenario */
