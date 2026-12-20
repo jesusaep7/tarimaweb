@@ -80,8 +80,10 @@ jobs:
             gh release create descargas -R "$R" --target main --latest \
               --title "Tarima $V" --notes "Descargas de Tarima para la página web."
           fi
+          printf '{"version":"%s","fecha":"%s"}\n' "$V" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > version.json
           gh release upload descargas -R "$R" --clobber \
             Tarima-Android.apk Tarima-Android-antiguos.apk Tarima-Windows.exe
+          gh release upload descargas -R "$R" --clobber version.json
           gh release edit descargas -R "$R" --title "Tarima $V" \
             --notes "Descargas de Tarima para la página web. Versión $V ($(date -u +%Y-%m-%d))."
           echo "Listo: Tarima $V"

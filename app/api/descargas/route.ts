@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { obtenerDescargas } from "@/lib/descargas";
 
-// GET /api/descargas → { version, fecha, android, androidAntiguos, windows, fuente }
+// GET /api/descargas → { version, fecha, android, androidAntiguos, windows }
 // El frontend puede pedir esto para refrescar los enlaces sin recargar la página.
 export async function GET() {
   const datos = await obtenerDescargas();
