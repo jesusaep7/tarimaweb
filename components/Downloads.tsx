@@ -41,20 +41,9 @@ export default function Downloads({ inicial }: { inicial: Descargas }) {
               <p className="sub" style={{ margin: 0 }}>Celulares y tablets con Android 7 o más</p>
             </div>
           </div>
-          <div className="tiers">
-            <a className="btn btn-accent btn-block" href={d.android}>
-              <span className="tier">
-                Gama alta
-                <small>Galaxy S24, Tab S10 y equipos recientes</small>
-              </span>
-            </a>
-            <a className="btn btn-ghost btn-block" href={d.androidAntiguos}>
-              <span className="tier">
-                Gama media y baja
-                <small>Equipos de entrada o de hace algunos años</small>
-              </span>
-            </a>
-          </div>
+          <a className="btn btn-accent btn-block" href={d.android} style={{ marginTop: 4 }}>
+            Descargar para Android
+          </a>
           <details className="how">
             <summary>¿Cómo se instala?</summary>
             <ol>
@@ -62,7 +51,7 @@ export default function Downloads({ inicial }: { inicial: Descargas }) {
               <li>Si el equipo pregunta, permite <b>instalar apps desconocidas</b> para el navegador.</li>
               <li>Toca <b>Instalar</b> y abre Tarima.</li>
             </ol>
-            <p className="how-note">Si sale "no es compatible" o no abre, prueba la otra versión. Las dos necesitan Android 7 o más.</p>
+            <p className="how-note">Necesita Android 7 o más.</p>
           </details>
         </article>
 
