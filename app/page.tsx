@@ -15,7 +15,7 @@ const PASOS = [
 ];
 
 const FAQ = [
-  ["¿Necesito internet en el servicio?", "No. Las canciones quedan en tu equipo. Tarima confirma tu cuenta cuando hay internet y funciona hasta 3 días sin conexión, así que si se cae la red de la iglesia, sigue sonando."],
+  ["¿Necesito internet en el servicio?", "No. Las canciones quedan en tu equipo. Tarima confirma tu cuenta cuando hay internet y funciona hasta 24 horas sin conexión, así que si se cae la red de la iglesia, sigue sonando."],
   ["¿Cómo saco el audio a la consola?", "Con un cable divisor de la salida de audífonos a dos canales (L y R). Cada pista puede ir a la izquierda, a la derecha o en estéreo: por ejemplo, el click y la guía al in-ear y la banda a la consola."],
   ["¿Qué formatos de pistas acepta?", "WAV, MP3, M4A y FLAC, una pista por archivo. Puedes cargar la carpeta completa de la canción o un archivo .zip o .rar."],
   ["¿Se sincroniza la mezcla entre equipos?", "Sí. El escenario, los setlists y la mezcla de cada canción quedan iguales en todos tus equipos con tu cuenta. Los audios se bajan de tu OneDrive."],

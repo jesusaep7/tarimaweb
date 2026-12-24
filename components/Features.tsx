@@ -37,7 +37,7 @@ const GRUPOS: { id: string; lbl: string; feats: Feat[] }[] = [
       { icon: "download", t: "Listas sin internet", d: "Bájalas una vez en cada equipo y quedan guardadas para usarlas en el escenario aunque se caiga la red." },
       { icon: "sync", t: "Sincronización en vivo", d: "Escenario, setlists y mezcla iguales en Windows, celular y tablet. Los cambios pasan solos entre equipos." },
       { icon: "remote", t: "Control remoto", d: "Maneja Tarima desde el celular mientras la tablet toca en el atril. Conexión cifrada con código." },
-      { icon: "shield", t: "Tu cuenta protegida", d: "Entras con tu cuenta Tarima y funciona hasta 3 días sin internet. La misma cuenta sirve en todos tus equipos." },
+      { icon: "shield", t: "Tu cuenta protegida", d: "Entras con tu cuenta Tarima y funciona hasta 24 horas sin internet. La misma cuenta sirve en todos tus equipos." },
       { icon: "devices", t: "Android y Windows", d: "Celulares y tablets con Android 7 o más, y computadores con Windows 10 u 11. iOS en camino." },
     ],
   },
