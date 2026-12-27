@@ -15,9 +15,11 @@ export default function Downloads({ inicial }: { inicial: Descargas }) {
   }, []);
 
   const fecha = d.fecha
-    ? new Date(d.fecha).toLocaleDateString("es-CO", { day: "numeric", month: "long", year: "numeric" })
+    ? new Date(d.fecha).toLocaleDateString("es-CO", { day: "numeric", month: "long", year: "numeric", timeZone: "America/Bogota" })
     : "";
   const versionLinea = d.version ? `Versión ${d.version}${fecha ? ` · ${fecha}` : ""}` : "Versión de prueba";
+
+  const version = d.version ? ` · ${d.version}` : "";
 
   return (
     <div className="wrap">
@@ -42,7 +44,7 @@ export default function Downloads({ inicial }: { inicial: Descargas }) {
             </div>
           </div>
           <a className="btn btn-accent btn-block" href={d.android} style={{ marginTop: 4 }}>
-            Descargar para Android
+            Descargar para Android{version}
           </a>
           <details className="how">
             <summary>¿Cómo se instala?</summary>
@@ -71,7 +73,7 @@ export default function Downloads({ inicial }: { inicial: Descargas }) {
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M12 4v10m0 0l-4-4m4 4l4-4M4 20h16" />
             </svg>
-            Descargar para Windows
+            Descargar para Windows{version}
           </a>
           <details className="how">
             <summary>¿Cómo se instala?</summary>

@@ -18,9 +18,10 @@ export type Descargas = {
 
 type Version = { version: string | null; fecha: string | null };
 
-async function leerVersion(base: string): Promise<Version | null> {
+async function leerVersion(base: string, alDia: boolean): Promise<Version | null> {
   try {
-    const r = await fetch(`${base}/version.json`, { next: { revalidate: 300 } }); // cada 5 minutos
+    // alDia: lee la versión publicada en este momento, sin la copia guardada.
+    const r = await fetch(`${base}/version.json`, alDia ? { cache: "no-store" } : { next: { revalidate: 300 } });
     if (!r.ok) return null;
     const j = (await r.json()) as { version?: string; fecha?: string };
     return { version: j.version ?? null, fecha: j.fecha ?? null };
@@ -29,10 +30,10 @@ async function leerVersion(base: string): Promise<Version | null> {
   }
 }
 
-export async function obtenerDescargas(): Promise<Descargas> {
-  const github = await leerVersion(RELEASE);
+export async function obtenerDescargas(alDia = false): Promise<Descargas> {
+  const github = await leerVersion(RELEASE, alDia);
   const base = github ? RELEASE : SUPABASE;
-  const datos = github ?? (await leerVersion(SUPABASE)) ?? { version: null, fecha: null };
+  const datos = github ?? (await leerVersion(SUPABASE, alDia)) ?? { version: null, fecha: null };
   return {
     ...datos,
     android: `${base}/Tarima-Android.apk`,
