@@ -1,17 +1,33 @@
 import Header from "@/components/Header";
-import Console from "@/components/Console";
-import Showcase from "@/components/Showcase";
-import Stats from "@/components/Stats";
-import Features from "@/components/Features";
+import Demo from "@/components/Demo";
+import Momentos from "@/components/Momentos";
+import Salidas from "@/components/Salidas";
+import Remoto from "@/components/Remoto";
+import MiniBarra from "@/components/MiniBarra";
 import Downloads from "@/components/Downloads";
-import RevealInit from "@/components/RevealInit";
 import { obtenerDescargas } from "@/lib/descargas";
 
-const PASOS = [
-  { c: "var(--s1)", t: "Carga tus multitracks", d: "Elige la carpeta de la canción o un .zip / .rar. Tarima carga todas las pistas de una vez y reconoce el tono y el BPM." },
-  { c: "var(--s4)", t: "Súbelos a tu nube", d: "Se guardan en tu propio OneDrive. En los otros equipos los bajas una vez y quedan listos para usar sin internet." },
-  { c: "var(--s3)", t: "Arma el setlist y la mezcla", d: "Ordena las canciones, ajusta la mezcla —por ejemplo, sin guitarras— y guarda. Cada setlist recuerda la suya." },
-  { c: "var(--s6)", t: "El domingo, todo listo", d: "Abres el setlist en la tablet o el computador, tal como lo dejaste en el ensayo. Play y a tocar." },
+const FUNCIONES: [string, [string, string][]][] = [
+  ["Para tocar", [
+    ["Cambio de tono", "Sube o baja con un toque; el click y la guía no cambian"],
+    ["Cambio de tempo", "Para ensayar más lento"],
+    ["Fundidos", "Pausa suave o una canción que entra mientras la otra baja"],
+    ["Segundo plano", "En Android sigue sonando mientras ves los acordes en otra app"],
+    ["Volumen parejo", "Ninguna canción entra más duro que la anterior"],
+  ]],
+  ["Para preparar", [
+    ["Carga de una vez", "La carpeta de la canción, un .zip o un .rar"],
+    ["Tono y BPM", "Los detecta al cargar la canción"],
+    ["Setlists", "Cada domingo guarda su orden y su mezcla"],
+    ["Charts en PDF", "Sueltos o unidos en uno solo para el domingo"],
+    ["Afinador y metrónomo", "Guitarra, bajo de 4 o 5 cuerdas y compases de 2/4 a 6/8"],
+  ]],
+  ["Para el equipo", [
+    ["Tu propio OneDrive", "Las canciones viven en tu nube, no en la nuestra"],
+    ["Todo sincronizado", "Escenario, setlists y mezcla iguales en cada equipo"],
+    ["Android y Windows", "La misma cuenta en la tablet, el celular y el computador"],
+    ["Español e inglés", "Se cambia en Configuración"],
+  ]],
 ];
 
 const FAQ = [
@@ -30,134 +46,82 @@ export default async function Home() {
     <>
       <Header />
       <main id="top">
-        {/* HERO */}
-        <section className="hero">
-          <div className="wrap hero-in">
-            <div className="hero-text reveal">
-              <span className="status">
-                <span className="live" /> Android y Windows
-              </span>
-              <h1>Multitracks en vivo, hechos para el escenario.</h1>
-              <p className="lead">
-                Carga las pistas, mézclalas a tu gusto, cambia el tono y arma tu setlist. En el ensayo y
-                en vivo, aunque se caiga el internet.
+        <section className="inicio">
+          <div className="wrap inicio-txt">
+            <h1>La banda completa, aunque hoy falten músicos.</h1>
+            <div className="inicio-lado">
+              <p>
+                Tarima reproduce los multitracks de tu iglesia en vivo: cada instrumento con su fader, el click
+                al oído y todo guardado en el equipo.
               </p>
-              <div className="hero-btns">
-                <a href="#descargar" className="btn btn-accent btn-lg">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M12 4v10m0 0l-4-4m4 4l4-4M4 20h16" />
-                  </svg>
-                  Descargar gratis
-                </a>
-                <a href="#funciones" className="btn btn-ghost btn-lg">Ver funciones</a>
+              <a href="#descargar" className="btn">Descargar Tarima</a>
+              <small>Gratis por 7 días, sin tarjeta. Android y Windows.</small>
+            </div>
+          </div>
+          <div className="wrap">
+            <Demo />
+            <p className="demo-nota">Dale play: suena de verdad. Cada luz es una pista; ponle mute y se apaga.</p>
+          </div>
+        </section>
+
+        <section className="sec wrap" id="domingo">
+          <h2>El domingo nunca sale como en el ensayo</h2>
+          <Momentos />
+        </section>
+
+        <section className="sec" id="salidas">
+          <div className="wrap sec-cab">
+            <h2>Un cable, dos mezclas</h2>
+            <p>
+              Con un divisor en la salida de audífonos, un canal va al in-ear y el otro a la consola. No necesitas
+              interfaz. Cada pista sale por L, por R o por los dos.
+            </p>
+          </div>
+          <Salidas />
+        </section>
+
+        <section className="sec wrap remoto">
+          <div>
+            <h2>El master, en tu bolsillo</h2>
+            <p>
+              La tablet se queda en el atril y tú la manejas desde el celular: play, stop, fundido y el master para
+              bajar en la ofrenda. Se conecta con un código que cambia cada 30 segundos, y solo entre equipos de tu
+              cuenta.
+            </p>
+            <p className="tenue">Mueve este fader: es el mismo de la demo de arriba.</p>
+          </div>
+          <Remoto />
+        </section>
+
+        <section className="sec wrap" id="funciones">
+          <h2>Lo demás que trae</h2>
+          <div className="funciones">
+            {FUNCIONES.map(([g, l]) => (
+              <div key={g}>
+                <h3>{g}</h3>
+                <dl>{l.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
               </div>
-              <p className="note">Prueba completa de 7 días. Sin tarjeta.</p>
-            </div>
-            <Console />
+            ))}
           </div>
         </section>
 
-        <div className="spectrum" />
-
-        {/* RECORRIDO DEL PRODUCTO (mockups) */}
-        <section className="section">
-          <div className="wrap">
-            <Showcase />
-          </div>
-        </section>
-
-        {/* STATS */}
-        <section className="section section-sep">
-          <Stats />
-        </section>
-
-        {/* FUNCIONES */}
-        <section className="section section-sep" id="funciones">
-          <div className="wrap">
-            <div className="head reveal">
-              <span className="kicker">Funciones</span>
-              <h2>Todo lo que necesita tu equipo de alabanza</h2>
-              <p>Pensada para tocar en vivo: botones grandes, todo a la vista y nada que se mueva por accidente.</p>
-            </div>
-            <div className="reveal">
-              <Features />
-            </div>
-          </div>
-        </section>
-
-        {/* CÓMO FUNCIONA */}
-        <section className="section section-sep" id="como">
-          <div className="wrap">
-            <div className="head reveal">
-              <span className="kicker">Cómo funciona</span>
-              <h2>Del ensayo al domingo, sin sorpresas</h2>
-            </div>
-            <ol className="steps">
-              {PASOS.map((p, i) => (
-                <li className="step reveal" key={i} style={{ ["--sc" as string]: p.c }}>
-                  <span className="num">{i + 1}</span>
-                  <div>
-                    <h3>{p.t}</h3>
-                    <p>{p.d}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        {/* PRUEBA */}
-        <section className="section section-sep">
-          <div className="wrap">
-            <div className="trial reveal">
-              <div>
-                <span className="kicker">Prueba gratis</span>
-                <h2>7 días con todo, sin tarjeta</h2>
-                <p>Crea tu cuenta con tu correo, confirma el código que te llega y empieza. La misma cuenta sirve en Android y en Windows.</p>
-                <ul className="checks">
-                  <li>Todas las funciones desde el primer día</li>
-                  <li>Tu cuenta protegida con contraseña segura</li>
-                  <li>Tus equipos sincronizados sin configurar nada</li>
-                </ul>
-              </div>
-              <div className="trial-cta">
-                <a href="#descargar" className="btn btn-accent btn-lg">Empezar la prueba</a>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* DESCARGAR */}
-        <section className="section section-sep" id="descargar">
+        <section className="sec descargar" id="descargar">
           <Downloads inicial={descargas} />
         </section>
 
-        {/* PREGUNTAS */}
-        <section className="section section-sep" id="preguntas">
-          <div className="wrap">
-            <div className="head center reveal">
-              <span className="kicker">Preguntas</span>
-              <h2>Preguntas frecuentes</h2>
-            </div>
-            <div className="faq" style={{ margin: "0 auto" }}>
-              {FAQ.map(([q, a], i) => (
-                <details className="qa reveal" key={i}>
-                  <summary>{q}</summary>
-                  <p>{a}</p>
-                </details>
-              ))}
-            </div>
+        <section className="sec wrap preguntas" id="preguntas">
+          <h2>Preguntas</h2>
+          <div>
+            {FAQ.map(([q, a]) => (
+              <details key={q}><summary>{q}</summary><p>{a}</p></details>
+            ))}
           </div>
         </section>
       </main>
 
-      <footer className="foot">
-        <div className="wrap foot-in">
-          <a href="#top" className="brand">
-            <img className="sym only-dark" src="/img/tarima-simbolo.png" alt="" width={26} height={26} />
-            <img className="sym only-light" src="/img/tarima-simbolo-claro.png" alt="" width={26} height={26} />
-            <img className="word" src="/img/tarima-palabra.png" alt="Tarima" height={17} />
-          </a>
+      <footer className="pie">
+        <div className="wrap">
+          <img src="/img/tarima-palabra.png" alt="Tarima" width={83} height={20} />
           <nav>
             <a href="/terminos">Términos y condiciones</a>
             <a href="mailto:jesusaep7@gmail.com">Contacto</a>
@@ -165,8 +129,7 @@ export default async function Home() {
           <small>© {new Date().getFullYear()} Tarima</small>
         </div>
       </footer>
-
-      <RevealInit />
+      <MiniBarra />
     </>
   );
 }
