@@ -3,6 +3,7 @@ import { useState } from "react";
 
 const LINKS = [
   ["#domingo", "En el culto"],
+  ["#equipos", "La app"],
   ["#salidas", "Sonido"],
   ["#funciones", "Funciones"],
   ["#preguntas", "Preguntas"],

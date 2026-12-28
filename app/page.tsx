@@ -1,6 +1,7 @@
 import Header from "@/components/Header";
 import Demo from "@/components/Demo";
 import Momentos from "@/components/Momentos";
+import Equipos from "@/components/Equipos";
 import Salidas from "@/components/Salidas";
 import Remoto from "@/components/Remoto";
 import MiniBarra from "@/components/MiniBarra";
@@ -67,6 +68,14 @@ export default async function Home() {
         <section className="sec wrap" id="domingo">
           <h2>El domingo nunca sale como en el ensayo</h2>
           <Momentos />
+        </section>
+
+        <section className="sec wrap" id="equipos">
+          <div className="sec-cab">
+            <h2>La misma Tarima en la tablet y en el celular</h2>
+            <p>Capturas de la app tal como se ve en el atril. Toca cualquiera para verla en grande.</p>
+          </div>
+          <Equipos />
         </section>
 
         <section className="sec" id="salidas">
