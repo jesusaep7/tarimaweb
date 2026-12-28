@@ -3,6 +3,11 @@ import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/archivo/wdth.css";
 import "./globals.css";
 
+// El CSP con nonce (middleware.ts) necesita que las páginas se rendericen en cada
+// visita, para firmar los scripts con el nonce del momento. Esto las vuelve
+// dinámicas (SSR); es un sitio pequeño, así que el costo es mínimo.
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://tarimaweb.vercel.app"),
   title: "Tarima · Multitracks en vivo para Android y Windows",
