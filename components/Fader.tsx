@@ -1,6 +1,6 @@
 "use client";
 import { useRef } from "react";
-import { enDb } from "@/lib/motor";
+import { aAltura, deAltura, enDb } from "@/lib/motor";
 
 type Props = { valor: number; color: string; nombre: string; apagado?: boolean; medidor: string; onChange: (v: number) => void };
 
@@ -12,7 +12,7 @@ export default function Fader({ valor, color, nombre, apagado, medidor, onChange
   return (
     <div
       className={`fader${apagado ? " off" : ""}`}
-      style={{ ["--c" as string]: color, ["--v" as string]: valor }}
+      style={{ ["--c" as string]: color, ["--v" as string]: aAltura(valor).toFixed(4) }}
       data-med={medidor}
       role="slider"
       tabIndex={0}
@@ -24,11 +24,11 @@ export default function Fader({ valor, color, nombre, apagado, medidor, onChange
       aria-valuetext={`${enDb(valor)} dB`}
       onPointerDown={(ev) => {
         ev.currentTarget.setPointerCapture(ev.pointerId);
-        arr.current = { y: ev.clientY, v: valor, h: Math.max(ev.currentTarget.clientHeight, 160) };
+        arr.current = { y: ev.clientY, v: aAltura(valor), h: Math.max(ev.currentTarget.clientHeight, 160) };
       }}
       onPointerMove={(ev) => {
         const a = arr.current;
-        if (a) onChange(lim(a.v + (a.y - ev.clientY) / a.h));
+        if (a) onChange(deAltura(lim(a.v + (a.y - ev.clientY) / a.h)));
       }}
       onPointerUp={() => (arr.current = null)}
       onPointerCancel={() => (arr.current = null)}

@@ -5,7 +5,10 @@ import { DURACION, PARTES } from "./demo-song";
 
 export type Salida = "ST" | "L" | "R";
 export type Pista = { id: string; nombre: string; color: string; vol: number; mute: boolean; solo: boolean; salida: Salida };
+export type Modo = "stop" | "repeat" | "join" | "cross" | "next" | "skip";
 export type Estado = {
+  modos: Modo[]; // qué pasa al terminar cada canción del escenario
+  padVol: number;
   cargando: boolean;
   error: boolean;
   sonando: boolean;
@@ -23,6 +26,7 @@ const p = (id: string, nombre: string, color: string, vol = 0.8, salida: Salida 
 });
 
 export const inicial: Estado = {
+  modos: ["cross", "next", "join", "stop"], padVol: 0.75,
   cargando: false, error: false, sonando: false, bajando: false, parte: null, master: 0.8, lado: null, pad: false, tono: 2,
   pistas: [
     p("bateria", "Batería", "#ff5a5f"),
@@ -35,7 +39,7 @@ export const inicial: Estado = {
   ],
 };
 
-export const TONOS = ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"];
+export const TONOS = ["C", "D♭", "D", "E♭", "E", "F", "G♭", "G", "A♭", "A", "B♭", "B"];
 const FUNDIDO = 4; // segundos
 
 let e: Estado = inicial;
@@ -60,11 +64,11 @@ let desde = 0; // reloj del audio cuando arrancó
 let punto = 0; // segundo de la canción donde arrancó
 let finFundido: ReturnType<typeof setTimeout> | undefined;
 
-const curva = (v: number) => (v <= 0 ? 0 : Math.pow(v / 0.8, 2)); // 0.8 = 0 dB
+export const curva = (v: number) => (v <= 0 ? 0 : Math.pow(v / 0.8, 2)); // 0.8 = 0 dB
 export const enDb = (v: number) => {
-  if (v <= 0.01) return "−∞";
+  if (v <= 0.01) return "-∞";
   const d = 20 * Math.log10(curva(v));
-  return Math.abs(d) < 0.05 ? "0.0" : (d > 0 ? "+" : "−") + Math.abs(d).toFixed(1);
+  return Math.abs(d) < 0.05 ? "+0.0" : (d > 0 ? "+" : "-") + Math.abs(d).toFixed(1);
 };
 
 const limite = (parte: number) => [PARTES[parte][1], PARTES[parte + 1]?.[1] ?? DURACION] as const;
@@ -109,7 +113,7 @@ function mezclar() {
     k.pan.pan.setTargetAtTime(x.salida === "L" ? -1 : x.salida === "R" ? 1 : 0, t, 0.02);
   }
   master.gain.setTargetAtTime(curva(e.master), t, 0.02);
-  padVol.gain.setTargetAtTime(e.pad && e.lado !== "L" ? 0.16 : 0, t, 0.5);
+  padVol.gain.setTargetAtTime(e.pad && e.lado !== "L" ? 0.16 * (e.padVol / 0.75) : 0, t, 0.5);
 }
 
 async function cargar() {
@@ -229,6 +233,16 @@ export function bajar() {
 
 export const cambiar = (id: string, c: Partial<Pista>) =>
   poner({ pistas: e.pistas.map((x) => (x.id === id ? { ...x, ...c } : x)) });
+// Altura del fader en pantalla: como en la app, 0 dB queda al 70 %.
+export const aAltura = (v: number) => (v <= 0.8 ? v * 0.875 : 0.7 + (v - 0.8) * 1.5);
+export const deAltura = (h: number) => (h <= 0.7 ? h / 0.875 : 0.8 + (h - 0.7) / 1.5);
+export const ponerPadVol = (v: number) => poner({ padVol: v });
+const MODOS: Modo[] = ["stop", "repeat", "join", "cross", "next", "skip"];
+export function siguienteModo(i: number) {
+  const n = MODOS[(MODOS.indexOf(e.modos[i]) + 1) % MODOS.length];
+  poner({ modos: e.modos.map((x, j) => (j === i ? n : x)) });
+  return n;
+}
 export const ponerMaster = (v: number) => poner({ master: v });
 export async function oirLado(l: "L" | "R") {
   poner({ lado: e.lado === l ? null : l });

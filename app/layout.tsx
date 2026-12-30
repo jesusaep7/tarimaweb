@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 // Fuentes autoalojadas (no dependen de Google: viajan con la web).
 import "@fontsource-variable/archivo/wdth.css";
+import "@fontsource-variable/roboto/index.css"; // la letra de la app, solo dentro de los equipos
 import "./globals.css";
 
 // El CSP con nonce (middleware.ts) necesita que las páginas se rendericen en cada

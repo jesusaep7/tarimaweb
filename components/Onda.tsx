@@ -24,7 +24,7 @@ export default function Onda() {
     const pintar = () => {
       cuadro = 0;
       const W = cv.clientWidth, H = cv.clientHeight, dpr = Math.min(2, devicePixelRatio || 1);
-      if (cv.width !== Math.round(W * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+      if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
       g.clearRect(0, 0, W, H);
       const cab = (posicion() / DURACION) * W;
@@ -57,6 +57,11 @@ export default function Onda() {
 
   return (
     <div className="onda">
+      <div className="onda-fondo" aria-hidden="true">
+        {PARTES.map(([n, a], k) => (
+          <i key={k} style={{ width: `${(((PARTES[k + 1]?.[1] ?? DURACION) - a) / DURACION) * 100}%`, ["--c" as string]: COLOR_PARTE[n] }} />
+        ))}
+      </div>
       <div className="partes">
         {PARTES.map(([n, a], k) => {
           const b = PARTES[k + 1]?.[1] ?? DURACION;

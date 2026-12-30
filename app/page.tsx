@@ -61,7 +61,7 @@ export default async function Home() {
           </div>
           <div className="wrap">
             <Demo />
-            <p className="demo-nota">Dale play: suena de verdad. Cada luz es una pista; ponle mute y se apaga.</p>
+            <p className="demo-nota">Dale play: suena de verdad. Toca una parte de la canción para repetirla, o ponle mute a una pista y mira cómo se apaga su luz.</p>
           </div>
         </section>
 
@@ -97,7 +97,7 @@ export default async function Home() {
               bajar en la ofrenda. Se conecta con un código que cambia cada 30 segundos, y solo entre equipos de tu
               cuenta.
             </p>
-            <p className="tenue">Mueve este fader: es el mismo de la demo de arriba.</p>
+            <p className="tenue">Pruébalo: maneja la misma demo de arriba.</p>
           </div>
           <Remoto />
         </section>
